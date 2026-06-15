@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @font-face {
+            font-family: 'Axioma';
+            src: url('axioma-regular-fm.otf') format('opentype');
+            font-weight: normal;
+        }
+        @font-face {
+            font-family: 'Axioma';
+            src: url('axioma-bold-fm.otf') format('opentype');
+            font-weight: bold;
+        }
+        body {
+            background-image: url('10919992.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Axioma', sans-serif;
+            color: white;
+            text-align: center;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            cursor: pointer; /* מראה שניתן ללחוץ על המסך */
+        }
+        .header { font-size: 3rem; margin-bottom: 10px; }
+        #timer { font-size: 6rem; font-weight: bold; margin: 15px; background: rgba(0,0,0,0.4); padding: 20px; border-radius: 20px; }
+        .footer-line1 { font-size: 4rem; font-weight: bold; margin-top: 10px; }
+        .footer-line2 { font-size: 5rem; font-weight: bold; margin-top: 5px; color: #ffeb3b; }
+    </style>
+</head>
+<body onclick="toggleFullScreen()">
+
+    <div class="header">בעוד</div>
+    <div id="timer">טוען...</div>
+    <div class="footer-line1">יוצאים!!</div>
+    <div class="footer-line2">מדליק אותך??</div>
+
+<script>
+    // פונקציה למעבר למסך מלא
+    function toggleFullScreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => {
+                alert(`שגיאה במעבר למסך מלא: ${err.message}`);
+            });
+        }
+    }
+
+    const targetDate = new Date("June 28, 2026 08:00:00").getTime();
+
+    const x = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("timer").innerHTML = days + " ימים, " + hours + ":" + minutes + ":" + seconds;
+
+        if (distance < 0) {
+            clearInterval(x);
+            document.getElementById("timer").innerHTML = "הקעמפ התחיל!";
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>
